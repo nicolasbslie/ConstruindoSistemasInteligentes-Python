@@ -24,7 +24,7 @@ class OrdemServico:
 class SistemaOS:
     def __init__(self, janela):
         self.janela = janela
-        self.janela.title("EcoSpending - Gerenciamento de Ordens de Serviço")
+        self.janela.title("NexService - Gerenciamento de Ordens de Serviço")
         self.janela.geometry("1200x780")
         self.janela.minsize(1000, 700)
         self.janela.configure(bg="#eef3f0")
@@ -37,14 +37,14 @@ class SistemaOS:
         self.atualizar_indicadores()
 
     def criar_interface(self):
-        topo = tk.Frame(self.janela, bg="#123c2a", height=90)
+        topo = tk.Frame(self.janela, bg="#32123c", height=90)
         topo.pack(fill="x")
         topo.pack_propagate(False)
 
-        tk.Label(topo, text="ECOSPENDING", font=("Arial", 18, "bold"),
-                 fg="white", bg="#123c2a").pack(anchor="w", padx=25, pady=(12, 0))
+        tk.Label(topo, text="NEXSERVICE", font=("Arial", 18, "bold"),
+                 fg="white", bg="#32123c").pack(anchor="w", padx=25, pady=(12, 0))
         tk.Label(topo, text="Gerenciamento de Ordens de Serviço",
-                 font=("Arial", 12), fg="#d5e9dd", bg="#123c2a").pack(anchor="w", padx=25)
+                 font=("Arial", 12), fg="#d5e9dd", bg="#32123c").pack(anchor="w", padx=25)
 
         corpo = tk.Frame(self.janela, bg="#eef3f0")
         corpo.pack(fill="both", expand=True, padx=20, pady=15)
@@ -79,7 +79,7 @@ class SistemaOS:
         botoes_cadastro = tk.Frame(cadastro, bg="#eef3f0")
         botoes_cadastro.grid(row=3, column=0, columnspan=6, pady=8)
         tk.Button(botoes_cadastro, text="Cadastrar OS", command=self.cadastrar,
-                  bg="#1f8a57", fg="white", font=("Arial", 10, "bold"),
+                  bg="#32123c", fg="white", font=("Arial", 10, "bold"),
                   padx=15, pady=5).pack(side="left", padx=5)
         tk.Button(botoes_cadastro, text="Limpar campos", command=self.limpar,
                   bg="#66736c", fg="white", font=("Arial", 10),
@@ -95,7 +95,7 @@ class SistemaOS:
         self.busca = tk.Entry(busca_frame, width=30)
         self.busca.pack(side="left", padx=8)
         tk.Button(busca_frame, text="Buscar", command=self.buscar,
-                  bg="#286c50", fg="white").pack(side="left", padx=3)
+                  bg="#32123c", fg="white").pack(side="left", padx=3)
         tk.Button(busca_frame, text="Listar todas", command=self.atualizar_lista,
                   bg="#66736c", fg="white").pack(side="left", padx=3)
 
@@ -125,9 +125,9 @@ class SistemaOS:
                                      state="readonly", width=16)
         self.situacao.pack(side="left", padx=6)
         tk.Button(operacoes, text="Alterar situação", command=self.alterar,
-                  bg="#286c50", fg="white").pack(side="left", padx=5)
+                  bg="#32123c", fg="white").pack(side="left", padx=5)
         tk.Button(operacoes, text="Remover OS", command=self.remover,
-                  bg="#b34242", fg="white").pack(side="left", padx=5)
+                  bg="#a177c6", fg="white").pack(side="left", padx=5)
 
         indicadores = tk.LabelFrame(corpo, text="Indicadores e controle financeiro",
                                    font=("Arial", 11, "bold"), bg="#eef3f0", padx=10, pady=8)
@@ -137,7 +137,7 @@ class SistemaOS:
         self.indicadores_label.pack(anchor="w")
 
         self.mensagem = tk.Label(self.janela, text="Sistema pronto.", bg="#dce8e1",
-                                fg="#123c2a", anchor="w", padx=12, pady=7)
+                                fg="#32123c", anchor="w", padx=12, pady=7)
         self.mensagem.pack(fill="x", side="bottom")
 
     def cadastrar(self):
@@ -258,7 +258,7 @@ class SistemaOS:
         self.indicadores_label.config(text=texto)
 
     def mostrar_mensagem(self, texto, erro=False):
-        self.mensagem.config(text=texto, fg="#a12b2b" if erro else "#123c2a")
+        self.mensagem.config(text=texto,  g="#a177c6" if erro else "#32123c")
 
 
 if __name__ == "__main__":
