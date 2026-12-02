@@ -37,6 +37,7 @@ class SistemaOS:
         self.atualizar_indicadores()
 
     def criar_interface(self):
+        # ---------- Topo ----------
         topo = tk.Frame(self.janela, bg="#32123c", height=90)
         topo.pack(fill="x")
         topo.pack_propagate(False)
@@ -46,11 +47,18 @@ class SistemaOS:
         tk.Label(topo, text="Gerenciamento de Ordens de Serviço",
                  font=("Arial", 12), fg="#d5e9dd", bg="#32123c").pack(anchor="w", padx=25)
 
+        # ---------- Barra de mensagem (empacotada ANTES do corpo) ----------
+        self.mensagem = tk.Label(self.janela, text="Sistema pronto.", bg="#dce8e1",
+                                 fg="#32123c", anchor="w", padx=12, pady=7)
+        self.mensagem.pack(fill="x", side="bottom")
+
+        # ---------- Corpo ----------
         corpo = tk.Frame(self.janela, bg="#eef3f0")
         corpo.pack(fill="both", expand=True, padx=20, pady=15)
 
+        # ---------- Cadastro ----------
         cadastro = tk.LabelFrame(corpo, text="Nova Ordem de Serviço", font=("Arial", 11, "bold"),
-                                bg="#eef3f0", padx=12, pady=10)
+                                 bg="#eef3f0", padx=12, pady=10)
         cadastro.pack(fill="x", pady=(0, 12))
 
         self.campos = {}
@@ -85,8 +93,17 @@ class SistemaOS:
                   bg="#66736c", fg="white", font=("Arial", 10),
                   padx=15, pady=5).pack(side="left", padx=5)
 
+        # ---------- Indicadores (empacotados ANTES da consulta, grudados embaixo) ----------
+        indicadores = tk.LabelFrame(corpo, text="Indicadores e controle financeiro",
+                                    font=("Arial", 11, "bold"), bg="#eef3f0", padx=10, pady=8)
+        indicadores.pack(fill="x", side="bottom", pady=(12, 0))
+        self.indicadores_label = tk.Label(indicadores, text="", bg="#eef3f0",
+                                          font=("Arial", 10), justify="left")
+        self.indicadores_label.pack(anchor="w")
+
+        # ---------- Consulta (ocupa o espaço que sobrar) ----------
         consulta = tk.LabelFrame(corpo, text="Consulta e listagem", font=("Arial", 11, "bold"),
-                                bg="#eef3f0", padx=12, pady=10)
+                                 bg="#eef3f0", padx=12, pady=10)
         consulta.pack(fill="both", expand=True)
 
         busca_frame = tk.Frame(consulta, bg="#eef3f0")
@@ -99,23 +116,9 @@ class SistemaOS:
         tk.Button(busca_frame, text="Listar todas", command=self.atualizar_lista,
                   bg="#66736c", fg="white").pack(side="left", padx=3)
 
-        tabela_frame = tk.Frame(consulta)
-        tabela_frame.pack(fill="both", expand=True)
-
-        colunas = ("numero", "cliente", "telefone", "equipamento", "modelo", "situacao", "valor")
-        self.tabela = ttk.Treeview(tabela_frame, columns=colunas, show="headings", height=12)
-        nomes = ("OS", "Cliente", "Telefone", "Equipamento", "Marca/modelo", "Situação", "Valor")
-        larguras = (65, 170, 130, 130, 160, 130, 100)
-        for coluna, nome, largura in zip(colunas, nomes, larguras):
-            self.tabela.heading(coluna, text=nome)
-            self.tabela.column(coluna, width=largura, anchor="center")
-        scrollbar = ttk.Scrollbar(tabela_frame, orient="vertical", command=self.tabela.yview)
-        self.tabela.configure(yscrollcommand=scrollbar.set)
-        self.tabela.pack(side="left", fill="both", expand=True)
-        scrollbar.pack(side="right", fill="y")
-
+        # Operações empacotadas antes da tabela, grudadas embaixo da consulta
         operacoes = tk.Frame(consulta, bg="#eef3f0")
-        operacoes.pack(fill="x", pady=10)
+        operacoes.pack(fill="x", side="bottom", pady=(10, 0))
         tk.Label(operacoes, text="Número da OS:", bg="#eef3f0").pack(side="left")
         self.numero_operacao = tk.Entry(operacoes, width=8)
         self.numero_operacao.pack(side="left", padx=6)
@@ -129,17 +132,21 @@ class SistemaOS:
         tk.Button(operacoes, text="Remover OS", command=self.remover,
                   bg="#a177c6", fg="white").pack(side="left", padx=5)
 
-        indicadores = tk.LabelFrame(corpo, text="Indicadores e controle financeiro",
-                                   font=("Arial", 11, 
-                                   "bold"), bg="#eef3f0", padx=10, pady=8)
-        indicadores.pack(fill="x", pady=(12, 0))
-        self.indicadores_label = tk.Label(indicadores, text="", bg="#eef3f0",
-                                          font=("Arial", 10), justify="left")
-        self.indicadores_label.pack(anchor="w")
+        # Tabela
+        tabela_frame = tk.Frame(consulta)
+        tabela_frame.pack(fill="both", expand=True)
 
-        self.mensagem = tk.Label(self.janela, text="Sistema pronto.", bg="#dce8e1",
-                                fg="#32123c", anchor="w", padx=12, pady=7)
-        self.mensagem.pack(fill="x", side="bottom")
+        colunas = ("numero", "cliente", "telefone", "equipamento", "modelo", "situacao", "valor")
+        self.tabela = ttk.Treeview(tabela_frame, columns=colunas, show="headings", height=6)
+        nomes = ("OS", "Cliente", "Telefone", "Equipamento", "Marca/modelo", "Situação", "Valor")
+        larguras = (65, 170, 130, 130, 160, 130, 100)
+        for coluna, nome, largura in zip(colunas, nomes, larguras):
+            self.tabela.heading(coluna, text=nome)
+            self.tabela.column(coluna, width=largura, anchor="center")
+        scrollbar = ttk.Scrollbar(tabela_frame, orient="vertical", command=self.tabela.yview)
+        self.tabela.configure(yscrollcommand=scrollbar.set)
+        self.tabela.pack(side="left", fill="both", expand=True)
+        scrollbar.pack(side="right", fill="y")
 
     def cadastrar(self):
         dados = {chave: entrada.get().strip() for chave, entrada in self.campos.items()}
@@ -259,7 +266,8 @@ class SistemaOS:
         self.indicadores_label.config(text=texto)
 
     def mostrar_mensagem(self, texto, erro=False):
-        self.mensagem.config(text=texto,  bg="#a177c6" if erro else "#32123c")
+        self.mensagem.config(text=texto, bg="#a177c6" if erro else "#dce8e1",
+                             fg="white" if erro else "#32123c")
 
 
 if __name__ == "__main__":
