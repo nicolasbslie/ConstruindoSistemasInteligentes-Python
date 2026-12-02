@@ -130,7 +130,8 @@ class SistemaOS:
                   bg="#a177c6", fg="white").pack(side="left", padx=5)
 
         indicadores = tk.LabelFrame(corpo, text="Indicadores e controle financeiro",
-                                   font=("Arial", 11, "bold"), bg="#eef3f0", padx=10, pady=8)
+                                   font=("Arial", 11, 
+                                   "bold"), bg="#eef3f0", padx=10, pady=8)
         indicadores.pack(fill="x", pady=(12, 0))
         self.indicadores_label = tk.Label(indicadores, text="", bg="#eef3f0",
                                           font=("Arial", 10), justify="left")
@@ -258,7 +259,7 @@ class SistemaOS:
         self.indicadores_label.config(text=texto)
 
     def mostrar_mensagem(self, texto, erro=False):
-        self.mensagem.config(text=texto,  g="#a177c6" if erro else "#32123c")
+        self.mensagem.config(text=texto,  bg="#a177c6" if erro else "#32123c")
 
 
 if __name__ == "__main__":
